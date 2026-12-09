@@ -1,0 +1,27 @@
+[project]
+name = "predict-future-sales-webapp"
+version = "1.0.0"
+description = "Web app de analítica y predicción de ventas (Streamlit)."
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 79
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "D", "ANN"]
+ignore = ["D203", "D213", "D107", "ANN401"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D", "ANN"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["components", "core", "services", "views"]

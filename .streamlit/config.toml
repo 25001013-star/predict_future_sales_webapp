@@ -1,0 +1,37 @@
+# Identidad visual: paleta vintage sobria (papel, sepia, óxido, petróleo).
+# Streamlit elige light o dark según la preferencia del usuario.
+
+[server]
+port = 8501
+
+[theme]
+font = "sans-serif"
+headingFont = "serif"
+baseRadius = "small"
+showWidgetBorder = true
+
+[theme.light]
+primaryColor = "#9C4A2F"
+backgroundColor = "#F4EDE0"
+secondaryBackgroundColor = "#EADFCB"
+textColor = "#3B2F2A"
+borderColor = "#D6C7AE"
+linkColor = "#3E6E68"
+chartCategoricalColors = ["#9C4A2F", "#3E6E68", "#C9973B", "#6B4E3D", "#7A8B5A", "#B5736A", "#4F5D75", "#A38B6D", "#5C3A2E", "#8FA89B"]
+chartSequentialColors = ["#F4EDE0", "#EFE0C4", "#E6CFA9", "#DDB98B", "#D4A373", "#C78A58", "#B5683F", "#9C4A2F", "#7A3622", "#4E2418"]
+
+[theme.light.sidebar]
+backgroundColor = "#EADFCB"
+
+[theme.dark]
+primaryColor = "#D08A5B"
+backgroundColor = "#1F1A17"
+secondaryBackgroundColor = "#2B2420"
+textColor = "#EDE3D1"
+borderColor = "#4A3D34"
+linkColor = "#7FB0A8"
+chartCategoricalColors = ["#D08A5B", "#7FB0A8", "#E2B866", "#B79A85", "#A7B67E", "#D9A39A", "#93A3C2", "#CDB896", "#E08F6F", "#B5CDBF"]
+chartSequentialColors = ["#231D19", "#33281F", "#4A3426", "#623F2A", "#7A4B2E", "#955A35", "#B0693E", "#C9804B", "#D99A5E", "#F2D3A0"]
+
+[theme.dark.sidebar]
+backgroundColor = "#2B2420"
