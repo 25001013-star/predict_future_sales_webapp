@@ -15,7 +15,6 @@ from core.config import (
     ETIQUETAS,
     MAX_PARES,
     MES_TEST,
-    PARES_DEMO,
     SECCIONES,
 )
 from services import api, validacion
@@ -23,6 +22,7 @@ from services.data import (
     calcular_variables,
     cargar_catalogos,
     etiqueta_mes,
+    par_tipico,
     venta_real,
 )
 
@@ -87,7 +87,7 @@ def _modal_varios(resultados: list[dict], filas: list[dict]) -> None:
 
 def _un_par() -> None:
     """Formulario de una combinación tienda-producto."""
-    shop0, item0 = PARES_DEMO[0]
+    shop0, item0 = par_tipico()
     todos = st.toggle("Buscar en todo el catálogo (22,170 productos). Si "
                       "no, solo los 5,100 productos de test.csv",
                       key="uno_todos")
@@ -132,16 +132,16 @@ def _un_par() -> None:
 def _estado_pares() -> list[dict]:
     """Lista de pares de la matriz (inicia con un par típico)."""
     if "pares" not in st.session_state:
-        shop, item = PARES_DEMO[0]
+        shop, item = par_tipico()
         st.session_state["pares"] = [{"pid": 0, "shop": shop, "item": item}]
         st.session_state["siguiente_pid"] = 1
     return st.session_state["pares"]
 
 
 def _agregar_par() -> None:
-    """Agrega al final el siguiente par de ejemplo."""
+    """Agrega un par típico al final."""
     pid = st.session_state["siguiente_pid"]
-    shop, item = PARES_DEMO[pid % len(PARES_DEMO)]
+    shop, item = par_tipico()
     st.session_state["pares"].append({"pid": pid, "shop": shop,
                                       "item": item})
     st.session_state["siguiente_pid"] = pid + 1
@@ -158,7 +158,7 @@ def _varios_pares() -> None:
     n = len(pares)
     b1, b2, _ = st.columns([1, 1, 6])
     b1.button("", icon=":material/add:", on_click=_agregar_par,
-              disabled=n >= MAX_PARES, help="Agregar un par de ejemplo",
+              disabled=n >= MAX_PARES, help="Agregar un par típico",
               width="stretch")
     b2.button("", icon=":material/remove:", on_click=_quitar_par,
               disabled=n <= 1, help="Quitar el último par",

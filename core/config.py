@@ -17,19 +17,6 @@ MES_TEST: int = 34
 MAX_PARES: int = 8
 MAX_LAG_PAR: float = 20.0
 
-# Pares de ejemplo (tienda, producto) de test.csv, con predicciones
-# variadas, para iniciar los formularios. El primero es el típico.
-PARES_DEMO: list[tuple[int, int]] = [
-    (31, 3928),   # InFAMOUS: Second Son (PS4), ~3 unidades
-    (31, 5822),   # Tarjeta PlayStation Store, tope de 20
-    (31, 2322),   # Call of Duty: Black Ops III (PS3)
-    (25, 3928),   # el mismo juego en otra tienda de Moscú
-    (5, 5037),    # ejemplo del README del API (~0.5)
-    (31, 16844),  # producto de regalo
-    (42, 3444),   # Far Cry 4 (PS3) en San Petersburgo
-    (28, 20615),  # figura de Minecraft
-]
-
 # Menú de la barra lateral: llave -> (ícono, nombre, frase descriptiva)
 MENU: dict[str, tuple[str, str, str]] = {
     "dashboard": (

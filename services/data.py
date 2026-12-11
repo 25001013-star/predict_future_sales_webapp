@@ -319,3 +319,18 @@ def rangos_observados() -> dict[str, tuple[float, float]]:
                             float(np.ceil(precio.max()))),
         "age": (1.0, float(MES_TEST)),
     }
+
+
+@st.cache_data
+def par_tipico() -> tuple[int, int]:
+    """Combinación típica: la tienda y el producto más frecuentes.
+
+    Se usa como valor inicial de los formularios y al agregar un par,
+    como pide el enunciado (valor más frecuente de las categóricas).
+
+    Returns:
+        ``(shop_id, item_id)`` con más registros en el historial.
+    """
+    h = cargar_historial()
+    return (int(h["shop_id"].mode().iloc[0]),
+            int(h["item_id"].mode().iloc[0]))
