@@ -109,6 +109,11 @@ modelo desde el historial**, con la misma lógica del operador
 `LagFeatureBuilder` del Proyecto 2 (verificado con 200 filas del
 pipeline en `tests/test_app.py`). Luego el usuario puede ajustarlas.
 
+**Valores iniciales:** la combinación típica, es decir, la tienda y el
+producto más frecuentes del historial (tienda 31 y producto 5822), con sus
+variables calculadas para noviembre de 2015. El botón **+** de la matriz
+también agrega un par típico.
+
 | Tipo de variable | Control |
 |---|---|
 | Continua (lags de ventas, precio) | Slider (un par) o campo numérico (varios pares) |
