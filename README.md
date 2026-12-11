@@ -9,7 +9,7 @@ tiendas de Rusia, 2013–2015). Tiene dos vistas:
 | **Predicción** | Estima las ventas del mes (`item_cnt_month`) para uno o varios pares tienda-producto | Sí |
 
 Es el Proyecto 3 del curso Product Development. Consume el API
-[`predict_future_sales_api`](../predict_future_sales_api), que sirve el
+[`predict_future_sales_api`](https://github.com/25001013-star/predict_future_sales_api), que sirve el
 modelo XGBoost del Proyecto 2.
 
 ## Arquitectura
@@ -57,7 +57,8 @@ pip install -r requirements.txt
 
 ## Ejecución
 
-1. Levanta el API en otra terminal (ver su README):
+1. Clona el [API](https://github.com/25001013-star/predict_future_sales_api) junto a este repo y
+   levántalo en otra terminal (ver su README):
 
    ```bash
    cd ../predict_future_sales_api
@@ -159,8 +160,8 @@ elige según el tema activo (`st.context.theme.type`).
 ## Datos
 
 `data/` contiene el historial **agregado por mes, tienda y producto**
-(no las transacciones crudas), generado desde el repositorio de
-investigación con:
+(no las transacciones crudas), generado desde el [repositorio de
+investigación](https://github.com/25001013-star/fs-pd-predict-future-sales) con:
 
 ```bash
 python -m predict_future_sales.export_product \
